@@ -93,7 +93,7 @@ def read_products(path):
 
 def write_annex(rows, csv_path, pdf_path):
     cols = ["id", "name", "type", "category", "territory", "scope", "place", "register_no", "locality_source",
-            "qualita_parco", "note"]
+            "presidium", "qualita_parco", "note"]
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
         for n, t, reg, area in WIDE_AREA:
@@ -101,7 +101,8 @@ def write_annex(rows, csv_path, pdf_path):
                             register_no=reg, locality_source="register", qualita_parco="", note=""))
     tl = {"PDO": "PDO", "PGI": "PGI", "ARK": "Ark", "PRESIDIUM": "Presidium"}
     body = [[r["id"], r["name"][:46], tl[r["type"]], TERR_NAMES[r["territory"]],
-             (r["place"] + (" · Qualità Parco" if r.get("qualita_parco") == "yes" else ""))[:50],
+             (r["place"] + (" · Presidium" if r.get("presidium") == "yes" and r["type"] != "PRESIDIUM" else "")
+              + (" · Qualità Parco" if r.get("qualita_parco") == "yes" else ""))[:58],
              r["register_no"] or "–"] for r in rows]
     body += [["–", n[:52], t, "wide area", a[:50], reg] for n, t, reg, a in WIDE_AREA]
     head = ["Id", "Product", "Type", "Territory", "Area / locality", "Register no."]
@@ -178,7 +179,9 @@ def main():
         t = TYPES[r["type"]]
         local = r["scope"] == "local"
         if r.get("qualita_parco") == "yes":
-            ax.plot(r["_x"], r["_y"], "o", ms=MS + 6.5, mfc="none", mec=QP_GREEN, mew=1.8, zorder=9)
+            ax.plot(r["_x"], r["_y"], "o", ms=MS + 9.5, mfc="none", mec=QP_GREEN, mew=1.8, zorder=9)
+        if r.get("presidium") == "yes" and r["type"] != "PRESIDIUM":
+            ax.plot(r["_x"], r["_y"], "o", ms=MS + 5, mfc="none", mec=TYPES["PRESIDIUM"]["col"], mew=1.8, zorder=9.2)
         ax.plot(r["_x"], r["_y"], t["m"], ms=MS if t["m"] != "D" else MS - 1, mfc=t["col"] if local else "white",
                 mec=C["text"] if local else t["col"], mew=0.7 if local else 1.8, zorder=10 + int(local))
         num_items.append((r["_x"], r["_y"], r["id"], t["col"], MS))
@@ -192,15 +195,21 @@ def main():
     for k, t in TYPES.items():
         n = sum(r["type"] == k for r in rows)
         hs.append(Line2D([], [], ls="none", marker=t["m"], ms=8, mfc=t["col"], mec=C["text"], mew=0.7))
-        ls.append(f"{t['label']}  ({n})")
+        if k == "PRESIDIUM":
+            n_all = sum(r.get("presidium") == "yes" for r in rows)
+            ls.append(f"{t['label']} only  ({n}; {n_all} Presidia in all)")
+        else:
+            ls.append(f"{t['label']}  ({n})")
     fig.legend(hs, ls, loc="lower left", bbox_to_anchor=(0.03, 0.018), frameon=False, fontsize=9,
                labelcolor=C["text"], title="Recognition (number of products)", title_fontsize=9.5, alignment="left")
     sym_h = [Line2D([], [], ls="none", marker="o", ms=8, mfc="#9A9A9A", mec=C["text"], mew=0.7),
              Line2D([], [], ls="none", marker="o", ms=8, mfc="white", mec="#555555", mew=1.8),
+             Line2D([], [], ls="none", marker="o", ms=13, mfc="none", mec=TYPES["PRESIDIUM"]["col"], mew=1.8),
              Line2D([], [], ls="none", marker="o", ms=13, mfc="none", mec=QP_GREEN, mew=1.8),
              Line2D([], [], color=C["study"], lw=1.6)]
     sym_l = ["Tied to a valley or locality (placed there)",
              "Covers a whole province, canton or Land (grouped in it)",
+             "Ark of Taste product that is also a Slow Food Presidium",
              "Also Qualità Parco (Adamello Brenta Nature Park)",
              "Rhaetian Alps (study area)"]
     fig.legend(sym_h, sym_l, loc="lower left", bbox_to_anchor=(0.36, 0.018), frameon=False, fontsize=9,
@@ -209,12 +218,13 @@ def main():
     # count table: products per territory and type
     tax = fig.add_axes([0.73, 0.03, 0.25, 0.118]); tax.axis("off")
     cols = list(TYPES)
-    cell = [[str(sum(r["territory"] == t and r["type"] == k for r in rows)) or "–" for k in cols]
-            for t in TERR_ORDER]
+    def hit(r, k):   # the Presidia column counts every Presidium, also those that are Ark products
+        return r.get("presidium") == "yes" if k == "PRESIDIUM" else r["type"] == k
+    cell = [[str(sum(r["territory"] == t and hit(r, k) for r in rows)) for k in cols] for t in TERR_ORDER]
     cell = [[c if c != "0" else "–" for c in row] for row in cell]
-    cell.append([str(sum(r["type"] == k for r in rows)) for k in cols])
+    cell.append([str(sum(hit(r, k) for r in rows)) for k in cols])
     tab = tax.table(cellText=cell, rowLabels=[TERR_NAMES[t] for t in TERR_ORDER] + ["Total"],
-                    colLabels=["PDO", "PGI", "Ark", "Pres."], loc="upper right", cellLoc="center")
+                    colLabels=["PDO", "PGI", "Ark", "Presidia"], loc="upper right", cellLoc="center")
     tab.auto_set_font_size(False); tab.set_fontsize(7.6); tab.scale(1, 0.86)
     for (rr, cc), cl in tab.get_celld().items():
         cl.set_edgecolor("#D9D4CA"); cl.set_linewidth(0.5)
