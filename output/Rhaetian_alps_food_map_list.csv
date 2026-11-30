@@ -1,78 +1,78 @@
-id,name,type,product_group,category,territory,scope,place,register_no,locality_source,presidium,qualita_parco,note
-D01,Werdenberger Sauerkäse / Liechtensteiner Sauerkäse / Bloderkäse,PDO,Dairy,Cheese,LI,territory,Liechtenstein (whole principality) and 12 St. Gallen municipalities,CH register 2010,register,,,Swiss AOP; area includes all of Liechtenstein
-D02,Rheintaler Ribel,PDO,"Cereals, bread and bakery",Cereal (maize meal),LI,territory,"SG Rhine valley districts, Bündner Herrschaft (Fläsch–Untervaz), Liechtenstein",CH register 2000,register,,,Swiss AOP; area also includes the Bündner Herrschaft (GR)
-D03,Vorarlberger Alpkäse,PDO,Dairy,Cheese,VBG,territory,Vorarlberg,PDO-AT-1413,register,,,
-D04,Vorarlberger Bergkäse,PDO,Dairy,Cheese,VBG,territory,Vorarlberg,PDO-AT-1419,register,,,
-D05,Tiroler Almkäse / Tiroler Alpkäse,PDO,Dairy,Cheese,TIR,territory,Tyrol,PDO-AT-1436,register,,,
-D06,Tiroler Bergkäse,PDO,Dairy,Cheese,TIR,territory,Tyrol,PDO-AT-1416,register,,,
-D07,Tiroler Graukäse,PDO,Dairy,Cheese,TIR,territory,Tyrol,PDO-AT-1435,register,,,
-D08,Tiroler Speck,PGI,Meat and cured meat,Cured meat,TIR,territory,Tyrol,PGI-AT-1395,register,,,
-D09,Bündnerfleisch,PGI,Meat and cured meat,Cured meat,GR,territory,Graubünden,CH register 2000,register,,,Swiss IGP
-D10,Bitto,PDO,Dairy,Cheese,SO,territory,Province of Sondrio (and Alta Valle Brembana),PDO-IT-1502,register,,,
-D11,Valtellina Casera,PDO,Dairy,Cheese,SO,territory,Province of Sondrio,PDO-IT-1503,register,,,
-D12,Bresaola della Valtellina,PGI,Meat and cured meat,Cured meat,SO,territory,Province of Sondrio,PGI-IT-1525,register,,,
-D13,Pizzoccheri della Valtellina,PGI,"Cereals, bread and bakery",Pasta,SO,territory,Province of Sondrio,PGI-IT-01349,register,,,
-D14,Mela di Valtellina,PGI,Fruit and vegetables,Fruit,SO,local,Valtellina (Tirano–Sondrio),PGI-IT-0574,register,,,
-D15,Silter,PDO,Dairy,Cheese,BS,local,Valcamonica and Alto Sebino,PDO-IT-1252,register,,,Area only partly in the study area (upper Valcamonica)
-D16,Stelvio / Stilfser,PDO,Dairy,Cheese,BZ,territory,Province of Bolzano,PDO-IT-0255,register,,,
-D17,Speck Alto Adige / Südtiroler Speck,PGI,Meat and cured meat,Cured meat,BZ,territory,Province of Bolzano,PGI-IT-0327,register,,,
-D18,Mela Alto Adige / Südtiroler Apfel,PGI,Fruit and vegetables,Fruit,BZ,territory,Province of Bolzano,PGI-IT-0207,register,,,
-D19,Südtiroler Schüttelbrot / Schüttelbrot Alto Adige,PGI,"Cereals, bread and bakery",Bread,BZ,territory,Province of Bolzano,PGI-IT-02392,register,,,
-D20,Spressa delle Giudicarie,PDO,Dairy,Cheese,TN,local,"Giudicarie, Rendena, Banale, Ledro",PDO-IT-0252,register,,,
-D21,Mela Val di Non,PDO,Fruit and vegetables,Fruit,TN,local,Val di Non and Val di Sole,PDO-IT-0197,register,,,
-D22,Grana Padano – Trentingrana,PDO,Dairy,Cheese,TN,territory,Province of Trento (Trentingrana: Trentino version of Grana Padano),PDO-IT-0011,register,,,Grana Padano area is much wider (Po valley); shown here as Trentingrana
-D23,Mele del Trentino,PGI,Fruit and vegetables,Fruit,TN,territory,Province of Trento,PGI-IT-2320,register,,,
-D24,Trote del Trentino,PGI,Fish,Fish,TN,territory,Province of Trento,PGI-IT-0965,register,,,
-D25,Salmerino del Trentino,PGI,Fish,Fish,TN,territory,Province of Trento,PGI-IT-0964,register,,,
-D26,Carne salada del Trentino,PGI,Meat and cured meat,Cured meat,TN,territory,Province of Trento,PGI-IT-03201,register,,,Registered October 2025
-A01,Montafoner Sura Kees,ARK,Dairy,Cheese,VBG,local,Montafon (Gaschurn),,Slow Food Austria,,,
-A02,Montafoner Steinschaf,ARK,Animal breed,Breed (sheep),VBG,local,Montafon (Bartholomäberg),,Slow Food Austria,,,
-A03,Tiroler Grauvieh,ARK,Animal breed,Breed (cattle),TIR,territory,Tyrol,,Slow Food Austria,,,Same breed as Razza grigio alpina (A20)
-A04,Tiroler Spitzlederer,ARK,Fruit and vegetables,Fruit (apple),TIR,territory,Tyrol and South Tyrol,,Slow Food Austria,,,
-A05,Salame di Coira / Churer Salsiz,ARK,Meat and cured meat,Cured meat,GR,local,Chur,,Slow Food Foundation,yes,,
-A06,Castagna bregagliotta essiccata,ARK,Fruit and vegetables,Fruit (chestnut),GR,local,Val Bregaglia (Castasegna–Soglio),,Slow Food Foundation,,,
-A07,Mascarplin o mascarpel della Val Bregaglia,ARK,Dairy,Cheese,GR,local,Val Bregaglia,,Slow Food Foundation,yes,,
-A08,Grano saraceno della Val Poschiavo,ARK,"Cereals, bread and bakery",Cereal (buckwheat),GR,local,Valposchiavo,,Slow Food Foundation,,,
-A09,Furmagin da cion,ARK,Meat and cured meat,Cured meat,GR,local,"Valposchiavo (Le Prese, Poschiavo, Brusio)",,Slow Food Foundation,yes,,
-A10,Spampezi,ARK,"Cereals, bread and bakery",Biscuits,GR,local,Valposchiavo,,Slow Food Foundation,,,Locality to verify (name only)
-A11,Slinzega di cervo,ARK,Meat and cured meat,Cured meat,GR,territory,Graubünden,,Slow Food Foundation,,,Locality not stated in the catalogue
-A12,Pane di segale della Val Monastero,ARK,"Cereals, bread and bakery",Bread,GR,local,Val Müstair,,Slow Food Foundation,yes,,
-A13,Patata blu di Valtellina,ARK,Fruit and vegetables,Vegetable (potato),SO,local,Valtellina,,Slow Food Foundation,,,
-A14,Grano saraceno della Valtellina,ARK,"Cereals, bread and bakery",Cereal (buckwheat),SO,local,"Teglio, Vervio, Postalesio",,Slow Food Foundation,,,
-A15,Fatulì,ARK,Dairy,Cheese,BS,local,"Val Saviore (Cevo, Malga Adamè)",,Slow Food Foundation,yes,,
-A16,Capra bionda dell'Adamello,ARK,Animal breed,Breed (goat),BS,local,Adamello (Valcamonica),,Slow Food Foundation,,,
-A17,Silter (Ark),ARK,Dairy,Cheese,BS,local,Valcamonica,,Slow Food Foundation,yes,,Also PDO (D15)
-A18,Cuz di Corteno Golgi,ARK,Meat and cured meat,Meat (sheep),BS,local,Corteno Golgi,,Slow Food Foundation,,,On the study-area limit
-A19,Stelvio (Ark),ARK,Dairy,Cheese,BZ,local,Val Venosta / Vinschgau,,Slow Food Foundation,,,Also PDO (D16)
-A20,Razza bovina grigio alpina,ARK,Animal breed,Breed (cattle),BZ,territory,South Tyrol and Trentino,,Slow Food Foundation,yes,,Same breed as Tiroler Grauvieh (A03)
-A21,Ur-Paarl della Val Venosta,ARK,"Cereals, bread and bakery",Bread,BZ,local,Val Venosta / Vinschgau,,Slow Food Foundation,yes,,
-A22,Albicocca della Val Venosta,ARK,Fruit and vegetables,Fruit (apricot),BZ,local,Val Venosta / Vinschgau,,Slow Food Foundation,,,
-A23,Pera Pala / Palabirne,ARK,Fruit and vegetables,Fruit (pear),BZ,local,Val Venosta / Vinschgau,,Slow Food Alto Adige,,,Locality to verify
-A24,Pecora della Val Senales / Schnalser Schaf,ARK,Animal breed,Breed (sheep),BZ,local,Val Senales / Schnals,,Slow Food Alto Adige,yes,,
-A25,Ziger,ARK,Dairy,Cheese,BZ,territory,South Tyrol,,Slow Food Alto Adige,,,Locality not stated
-A26,Vacca Pinzgauer,ARK,Animal breed,Breed (cattle),BZ,territory,South Tyrol,,Slow Food Alto Adige,,,Locality not stated
-A27,Razza bovina rendena,ARK,Animal breed,Breed (cattle),TN,local,Val Rendena,,Slow Food Foundation,yes,,
-A28,Casolét a latte crudo delle valli di Sole Rabbi e Pejo,ARK,Dairy,Cheese,TN,local,"Val di Sole, Rabbi, Pejo",,Slow Food Foundation,yes,,
-A29,Ciuighe del Banale,ARK,Meat and cured meat,Cured meat,TN,local,Banale (San Lorenzo Dorsino),,Slow Food Foundation,yes,yes,
-A30,Noce bleggiana,ARK,Fruit and vegetables,Fruit (walnut),TN,local,Bleggio (Giudicarie),,Slow Food Foundation,yes,yes,On the study-area limit
-A31,Rapa di Bondo,ARK,Fruit and vegetables,Vegetable (turnip),TN,local,Bondo (Sella Giudicarie),,Slow Food Foundation,,,On the study-area limit
-A32,Mortandela della Val di Non,ARK,Meat and cured meat,Cured meat,TN,local,Val di Non,,Slow Food Foundation,,,
-A33,Asparago di Zambana,ARK,Fruit and vegetables,Vegetable (asparagus),TN,local,Zambana (Adige valley),,Slow Food Foundation,,,On the study-area limit
-A34,Trentingrana di alpeggio,ARK,Dairy,Cheese,TN,territory,Trentino mountain pastures,,Slow Food Foundation,yes,,
-A35,Mele storiche del Trentino,ARK,Fruit and vegetables,Fruit (apple),TN,territory,Trentino (Val di Non to Primiero),,Slow Food Foundation,yes,,
-A36,Luganega trentina,ARK,Meat and cured meat,Cured meat,TN,territory,Trentino,,Slow Food Foundation,,,
-A37,Formaggio di latteria turnaria,ARK,Dairy,Cheese,TN,territory,"Trentino, Veneto, Friuli",,Slow Food Foundation,yes,,Locality not stated
-A38,Figadéti,ARK,Meat and cured meat,Cured meat,TN,territory,Trentino,,Slow Food Foundation,,,Locality not stated
-P01,Mieli di alta montagna alpina,PRESIDIUM,Honey,Honey,TN,local,"Alpine arc above 1,400 m; producers in Val Rendena (Spiazzo, Pinzolo, Giustino), Val di Sole (Croviana, Malè), Peio, Edolo",,Slow Food Foundation,yes,yes,Slow Food Presidium (not Ark of Taste); honey is also a Qualità Parco product of the Adamello Brenta Nature Park
-P02,Graubünden Dried Beef (traditional Bündnerfleisch),PRESIDIUM,Meat and cured meat,Cured meat,GR,territory,Graubünden,,Slow Food Foundation,yes,,Slow Food Presidium (not Ark of Taste); distinct from the Bündnerfleisch PGI (D09)
-P03,Furmàcc del Féen,PRESIDIUM,Dairy,Cheese,SO,territory,Province of Sondrio (winter cheese made in the valleys),,Slow Food Foundation,yes,,Slow Food Presidium (not Ark of Taste); producers include Civo and Talamona
-,Asiago,PDO,Dairy,Cheese,,wide (not mapped),"Whole province of Trento (and Vicenza; parts of Padova, Treviso)",PDO-IT-0001,register,,,
-,Provolone Valpadana,PDO,Dairy,Cheese,,wide (not mapped),Provinces incl. Trento and Brescia,PDO-IT-0021,register,,,
-,Taleggio,PDO,Dairy,Cheese,,wide (not mapped),Lombard provinces incl. Brescia,PDO-IT-0025,register,,,
-,Gorgonzola,PDO,Dairy,Cheese,,wide (not mapped),Lombard and Piedmont provinces incl. Brescia,PDO-IT-0010,register,,,
-,Quartirolo Lombardo,PDO,Dairy,Cheese,,wide (not mapped),Lombard provinces incl. Brescia,PDO-IT-0022,register,,,
-,Salva Cremasco,PDO,Dairy,Cheese,,wide (not mapped),Lombard provinces incl. Brescia,PDO-IT-0639,register,,,
-,Grana Padano (outside Trentino),PDO,Dairy,Cheese,,wide (not mapped),Po valley provinces incl. Sondrio and Brescia,PDO-IT-0011,register,,,
-,Mortadella Bologna,PGI,Meat and cured meat,Cured meat,,wide (not mapped),Several regions incl. Lombardy and Trento,PGI-IT-0325,register,,,
-,Salame Cremona,PGI,Meat and cured meat,Cured meat,,wide (not mapped),"Lombardy, Emilia-Romagna, Piedmont, Veneto (to verify)",PGI-IT-0265,register,,,
-,Salamini italiani alla cacciatora,PDO,Meat and cured meat,Cured meat,,wide (not mapped),Central-northern regions incl. Lombardy (to verify),PDO-IT-1301,register,,,
+id,name,type,product_group,category,territory,scope,place,lon,lat,register_no,locality_source,presidium,qualita_parco,note
+D01,Werdenberger Sauerkäse / Liechtensteiner Sauerkäse / Bloderkäse,PDO,Dairy,Cheese,LI,territory,Liechtenstein (whole principality) and 12 St. Gallen municipalities,,,CH register 2010,register,,,Swiss AOP; area includes all of Liechtenstein
+D02,Rheintaler Ribel,PDO,"Cereals, bread and bakery",Cereal (maize meal),LI,territory,"SG Rhine valley districts, Bündner Herrschaft (Fläsch–Untervaz), Liechtenstein",,,CH register 2000,register,,,Swiss AOP; area also includes the Bündner Herrschaft (GR)
+D03,Vorarlberger Alpkäse,PDO,Dairy,Cheese,VBG,territory,Vorarlberg,,,PDO-AT-1413,register,,,
+D04,Vorarlberger Bergkäse,PDO,Dairy,Cheese,VBG,territory,Vorarlberg,,,PDO-AT-1419,register,,,
+D05,Tiroler Almkäse / Tiroler Alpkäse,PDO,Dairy,Cheese,TIR,territory,Tyrol,,,PDO-AT-1436,register,,,
+D06,Tiroler Bergkäse,PDO,Dairy,Cheese,TIR,territory,Tyrol,,,PDO-AT-1416,register,,,
+D07,Tiroler Graukäse,PDO,Dairy,Cheese,TIR,territory,Tyrol,,,PDO-AT-1435,register,,,
+D08,Tiroler Speck,PGI,Meat and cured meat,Cured meat,TIR,territory,Tyrol,,,PGI-AT-1395,register,,,
+D09,Bündnerfleisch,PGI,Meat and cured meat,Cured meat,GR,territory,Graubünden,,,CH register 2000,register,,,Swiss IGP
+D10,Bitto,PDO,Dairy,Cheese,SO,territory,Province of Sondrio (and Alta Valle Brembana),,,PDO-IT-1502,register,,,
+D11,Valtellina Casera,PDO,Dairy,Cheese,SO,territory,Province of Sondrio,,,PDO-IT-1503,register,,,
+D12,Bresaola della Valtellina,PGI,Meat and cured meat,Cured meat,SO,territory,Province of Sondrio,,,PGI-IT-1525,register,,,
+D13,Pizzoccheri della Valtellina,PGI,"Cereals, bread and bakery",Pasta,SO,territory,Province of Sondrio,,,PGI-IT-01349,register,,,
+D14,Mela di Valtellina,PGI,Fruit and vegetables,Fruit,SO,local,Valtellina (Tirano–Sondrio),10.05,46.185,PGI-IT-0574,register,,,
+D15,Silter,PDO,Dairy,Cheese,BS,local,Valcamonica and Alto Sebino,10.35,46.16,PDO-IT-1252,register,,,Area only partly in the study area (upper Valcamonica)
+D16,Stelvio / Stilfser,PDO,Dairy,Cheese,BZ,territory,Province of Bolzano,,,PDO-IT-0255,register,,,
+D17,Speck Alto Adige / Südtiroler Speck,PGI,Meat and cured meat,Cured meat,BZ,territory,Province of Bolzano,,,PGI-IT-0327,register,,,
+D18,Mela Alto Adige / Südtiroler Apfel,PGI,Fruit and vegetables,Fruit,BZ,territory,Province of Bolzano,,,PGI-IT-0207,register,,,
+D19,Südtiroler Schüttelbrot / Schüttelbrot Alto Adige,PGI,"Cereals, bread and bakery",Bread,BZ,territory,Province of Bolzano,,,PGI-IT-02392,register,,,
+D20,Spressa delle Giudicarie,PDO,Dairy,Cheese,TN,local,"Giudicarie, Rendena, Banale, Ledro",10.72,46.06,PDO-IT-0252,register,,,
+D21,Mela Val di Non,PDO,Fruit and vegetables,Fruit,TN,local,Val di Non and Val di Sole,11.03,46.36,PDO-IT-0197,register,,,
+D22,Grana Padano – Trentingrana,PDO,Dairy,Cheese,TN,territory,Province of Trento (Trentingrana: Trentino version of Grana Padano),,,PDO-IT-0011,register,,,Grana Padano area is much wider (Po valley); shown here as Trentingrana
+D23,Mele del Trentino,PGI,Fruit and vegetables,Fruit,TN,territory,Province of Trento,,,PGI-IT-2320,register,,,
+D24,Trote del Trentino,PGI,Fish,Fish,TN,territory,Province of Trento,,,PGI-IT-0965,register,,,
+D25,Salmerino del Trentino,PGI,Fish,Fish,TN,territory,Province of Trento,,,PGI-IT-0964,register,,,
+D26,Carne salada del Trentino,PGI,Meat and cured meat,Cured meat,TN,territory,Province of Trento,,,PGI-IT-03201,register,,,Registered October 2025
+A01,Montafoner Sura Kees,ARK,Dairy,Cheese,VBG,local,Montafon (Gaschurn),10.0,47.02,,Slow Food Austria,,,
+A02,Montafoner Steinschaf,ARK,Animal breed,Breed (sheep),VBG,local,Montafon (Bartholomäberg),9.91,47.09,,Slow Food Austria,,,
+A03,Tiroler Grauvieh,ARK,Animal breed,Breed (cattle),TIR,territory,Tyrol,,,,Slow Food Austria,,,Same breed as Razza grigio alpina (A20)
+A04,Tiroler Spitzlederer,ARK,Fruit and vegetables,Fruit (apple),TIR,territory,Tyrol and South Tyrol,,,,Slow Food Austria,,,
+A05,Salame di Coira / Churer Salsiz,ARK,Meat and cured meat,Cured meat,GR,local,Chur,9.53,46.85,,Slow Food Foundation,yes,,
+A06,Castagna bregagliotta essiccata,ARK,Fruit and vegetables,Fruit (chestnut),GR,local,Val Bregaglia (Castasegna–Soglio),9.53,46.34,,Slow Food Foundation,,,
+A07,Mascarplin o mascarpel della Val Bregaglia,ARK,Dairy,Cheese,GR,local,Val Bregaglia,9.62,46.35,,Slow Food Foundation,yes,,
+A08,Grano saraceno della Val Poschiavo,ARK,"Cereals, bread and bakery",Cereal (buckwheat),GR,local,Valposchiavo,10.09,46.28,,Slow Food Foundation,,,
+A09,Furmagin da cion,ARK,Meat and cured meat,Cured meat,GR,local,"Valposchiavo (Le Prese, Poschiavo, Brusio)",10.05,46.33,,Slow Food Foundation,yes,,
+A10,Spampezi,ARK,"Cereals, bread and bakery",Biscuits,GR,local,Valposchiavo,10.065,46.31,,Slow Food Foundation,,,Locality to verify (name only)
+A11,Slinzega di cervo,ARK,Meat and cured meat,Cured meat,GR,territory,Graubünden,,,,Slow Food Foundation,,,Locality not stated in the catalogue
+A12,Pane di segale della Val Monastero,ARK,"Cereals, bread and bakery",Bread,GR,local,Val Müstair,10.40,46.625,,Slow Food Foundation,yes,,
+A13,Patata blu di Valtellina,ARK,Fruit and vegetables,Vegetable (potato),SO,local,Valtellina,9.95,46.17,,Slow Food Foundation,,,
+A14,Grano saraceno della Valtellina,ARK,"Cereals, bread and bakery",Cereal (buckwheat),SO,local,"Teglio, Vervio, Postalesio",10.06,46.17,,Slow Food Foundation,,,
+A15,Fatulì,ARK,Dairy,Cheese,BS,local,"Val Saviore (Cevo, Malga Adamè)",10.38,46.08,,Slow Food Foundation,yes,,
+A16,Capra bionda dell'Adamello,ARK,Animal breed,Breed (goat),BS,local,Adamello (Valcamonica),10.43,46.11,,Slow Food Foundation,,,
+A17,Silter (Ark),ARK,Dairy,Cheese,BS,local,Valcamonica,10.36,46.205,,Slow Food Foundation,yes,,Also PDO (D15)
+A18,Cuz di Corteno Golgi,ARK,Meat and cured meat,Meat (sheep),BS,local,Corteno Golgi,10.24,46.17,,Slow Food Foundation,,,On the study-area limit
+A19,Stelvio (Ark),ARK,Dairy,Cheese,BZ,local,Val Venosta / Vinschgau,10.56,46.61,,Slow Food Foundation,,,Also PDO (D16)
+A20,Razza bovina grigio alpina,ARK,Animal breed,Breed (cattle),BZ,territory,South Tyrol and Trentino,,,,Slow Food Foundation,yes,,Same breed as Tiroler Grauvieh (A03)
+A21,Ur-Paarl della Val Venosta,ARK,"Cereals, bread and bakery",Bread,BZ,local,Val Venosta / Vinschgau,10.62,46.65,,Slow Food Foundation,yes,,
+A22,Albicocca della Val Venosta,ARK,Fruit and vegetables,Fruit (apricot),BZ,local,Val Venosta / Vinschgau,10.78,46.63,,Slow Food Foundation,,,
+A23,Pera Pala / Palabirne,ARK,Fruit and vegetables,Fruit (pear),BZ,local,Val Venosta / Vinschgau,10.70,46.61,,Slow Food Alto Adige,,,Locality to verify
+A24,Pecora della Val Senales / Schnalser Schaf,ARK,Animal breed,Breed (sheep),BZ,local,Val Senales / Schnals,10.90,46.72,,Slow Food Alto Adige,yes,,
+A25,Ziger,ARK,Dairy,Cheese,BZ,territory,South Tyrol,,,,Slow Food Alto Adige,,,Locality not stated
+A26,Vacca Pinzgauer,ARK,Animal breed,Breed (cattle),BZ,territory,South Tyrol,,,,Slow Food Alto Adige,,,Locality not stated
+A27,Razza bovina rendena,ARK,Animal breed,Breed (cattle),TN,local,Val Rendena,10.77,46.15,,Slow Food Foundation,yes,,
+A28,Casolét a latte crudo delle valli di Sole Rabbi e Pejo,ARK,Dairy,Cheese,TN,local,"Val di Sole, Rabbi, Pejo",10.82,46.34,,Slow Food Foundation,yes,,
+A29,Ciuighe del Banale,ARK,Meat and cured meat,Cured meat,TN,local,Banale (San Lorenzo Dorsino),10.91,46.08,,Slow Food Foundation,yes,yes,
+A30,Noce bleggiana,ARK,Fruit and vegetables,Fruit (walnut),TN,local,Bleggio (Giudicarie),10.84,46.03,,Slow Food Foundation,yes,yes,On the study-area limit
+A31,Rapa di Bondo,ARK,Fruit and vegetables,Vegetable (turnip),TN,local,Bondo (Sella Giudicarie),10.64,45.95,,Slow Food Foundation,,,On the study-area limit
+A32,Mortandela della Val di Non,ARK,Meat and cured meat,Cured meat,TN,local,Val di Non,11.06,46.39,,Slow Food Foundation,,,
+A33,Asparago di Zambana,ARK,Fruit and vegetables,Vegetable (asparagus),TN,local,Zambana (Adige valley),11.09,46.15,,Slow Food Foundation,,,On the study-area limit
+A34,Trentingrana di alpeggio,ARK,Dairy,Cheese,TN,territory,Trentino mountain pastures,,,,Slow Food Foundation,yes,,
+A35,Mele storiche del Trentino,ARK,Fruit and vegetables,Fruit (apple),TN,territory,Trentino (Val di Non to Primiero),,,,Slow Food Foundation,yes,,
+A36,Luganega trentina,ARK,Meat and cured meat,Cured meat,TN,territory,Trentino,,,,Slow Food Foundation,,,
+A37,Formaggio di latteria turnaria,ARK,Dairy,Cheese,TN,territory,"Trentino, Veneto, Friuli",,,,Slow Food Foundation,yes,,Locality not stated
+A38,Figadéti,ARK,Meat and cured meat,Cured meat,TN,territory,Trentino,,,,Slow Food Foundation,,,Locality not stated
+P01,Mieli di alta montagna alpina,PRESIDIUM,Honey,Honey,TN,local,"Alpine arc above 1,400 m; producers in Val Rendena (Spiazzo, Pinzolo, Giustino), Val di Sole (Croviana, Malè), Peio, Edolo",10.74,46.11,,Slow Food Foundation,yes,yes,Slow Food Presidium (not Ark of Taste); honey is also a Qualità Parco product of the Adamello Brenta Nature Park
+P02,Graubünden Dried Beef (traditional Bündnerfleisch),PRESIDIUM,Meat and cured meat,Cured meat,GR,territory,Graubünden,,,,Slow Food Foundation,yes,,Slow Food Presidium (not Ark of Taste); distinct from the Bündnerfleisch PGI (D09)
+P03,Furmàcc del Féen,PRESIDIUM,Dairy,Cheese,SO,territory,Province of Sondrio (winter cheese made in the valleys),,,,Slow Food Foundation,yes,,Slow Food Presidium (not Ark of Taste); producers include Civo and Talamona
+,Asiago,PDO,Dairy,Cheese,,wide (not mapped),"Whole province of Trento (and Vicenza; parts of Padova, Treviso)",,,PDO-IT-0001,register,,,
+,Provolone Valpadana,PDO,Dairy,Cheese,,wide (not mapped),Provinces incl. Trento and Brescia,,,PDO-IT-0021,register,,,
+,Taleggio,PDO,Dairy,Cheese,,wide (not mapped),Lombard provinces incl. Brescia,,,PDO-IT-0025,register,,,
+,Gorgonzola,PDO,Dairy,Cheese,,wide (not mapped),Lombard and Piedmont provinces incl. Brescia,,,PDO-IT-0010,register,,,
+,Quartirolo Lombardo,PDO,Dairy,Cheese,,wide (not mapped),Lombard provinces incl. Brescia,,,PDO-IT-0022,register,,,
+,Salva Cremasco,PDO,Dairy,Cheese,,wide (not mapped),Lombard provinces incl. Brescia,,,PDO-IT-0639,register,,,
+,Grana Padano (outside Trentino),PDO,Dairy,Cheese,,wide (not mapped),Po valley provinces incl. Sondrio and Brescia,,,PDO-IT-0011,register,,,
+,Mortadella Bologna,PGI,Meat and cured meat,Cured meat,,wide (not mapped),Several regions incl. Lombardy and Trento,,,PGI-IT-0325,register,,,
+,Salame Cremona,PGI,Meat and cured meat,Cured meat,,wide (not mapped),"Lombardy, Emilia-Romagna, Piedmont, Veneto (to verify)",,,PGI-IT-0265,register,,,
+,Salamini italiani alla cacciatora,PDO,Meat and cured meat,Cured meat,,wide (not mapped),Central-northern regions incl. Lombardy (to verify),,,PDO-IT-1301,register,,,

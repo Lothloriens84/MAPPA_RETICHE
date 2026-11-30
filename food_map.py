@@ -94,7 +94,7 @@ def read_products(path):
 
 
 def write_annex(rows, csv_path, pdf_path):
-    cols = ["id", "name", "type", "product_group", "category", "territory", "scope", "place", "register_no", "locality_source",
+    cols = ["id", "name", "type", "product_group", "category", "territory", "scope", "place", "lon", "lat", "register_no", "locality_source",
             "presidium", "qualita_parco", "note"]
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
