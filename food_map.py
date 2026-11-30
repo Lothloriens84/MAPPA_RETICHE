@@ -28,7 +28,7 @@ import os
 from matplotlib.backends.backend_pdf import PdfPages
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch, Patch
 import matplotlib.patheffects as pe
 
 import rhaetian_map as rm
@@ -145,8 +145,8 @@ def main():
     rm.TINT = TINT
     rows = read_products(args.data)
 
-    fig = plt.figure(figsize=(11.5, 10.9), facecolor=C["paper"])
-    ax = fig.add_axes([0.025, 0.166, 0.95, 0.806])
+    fig = plt.figure(figsize=(11.5, 11.75), facecolor=C["paper"])
+    ax = fig.add_axes([0.025, 0.2263, 0.95, 0.7477])
     soiusa = rm.load_soiusa()
     rm.draw_base(ax, args.ne_dir, FRAME, territory_labels=False, section_labels=None, soiusa_groups=soiusa,
                  country_labels=COUNTRY_LABELS, li_label=LI_LABEL, relief=False)
@@ -205,23 +205,43 @@ def main():
             ls.append(f"{t['label']} only  ({n}; {n_all} Presidia in all)")
         else:
             ls.append(f"{t['label']}  ({n})")
-    fig.legend(hs, ls, loc="lower left", bbox_to_anchor=(0.03, 0.018), frameon=False, fontsize=9,
+    fig.legend(hs, ls, loc="lower left", bbox_to_anchor=(0.03, 0.0167), frameon=False, fontsize=9,
                labelcolor=C["text"], title="Recognition (number of products)", title_fontsize=9.5, alignment="left")
     sym_h = [Line2D([], [], ls="none", marker="o", ms=8, mfc="#9A9A9A", mec=C["text"], mew=0.7),
              Line2D([], [], ls="none", marker="o", ms=8, mfc="white", mec="#555555", mew=1.8),
              Line2D([], [], ls="none", marker="o", ms=13, mfc="none", mec=TYPES["PRESIDIUM"]["col"], mew=1.8),
              Line2D([], [], ls="none", marker="o", ms=13, mfc="none", mec=QP_GREEN, mew=1.8),
-             Line2D([], [], color=C["study"], lw=1.6)]
+             Line2D([], [], color=C["study"], lw=1.6),
+             Line2D([], [], color=C["section"], lw=0.9, ls=(0, (6, 2, 1.2, 2)))]
     sym_l = ["Tied to a valley or locality (placed there)",
              "Covers a whole province, canton or Land (grouped in it)",
              "Ark of Taste product that is also a Slow Food Presidium",
              "Also Qualità Parco (Adamello Brenta Nature Park)",
-             "Rhaetian Alps (study area)"]
-    fig.legend(sym_h, sym_l, loc="lower left", bbox_to_anchor=(0.36, 0.018), frameon=False, fontsize=9,
+             "Rhaetian Alps (study area)",
+             "Limit between SOIUSA sections"]
+    fig.legend(sym_h, sym_l, loc="lower left", bbox_to_anchor=(0.36, 0.0167), frameon=False, fontsize=9,
                labelcolor=C["text"], title="Symbols", title_fontsize=9.5, alignment="left")
 
+    # territory colours: hut-governing entities, as on Figure 1 and the hut map
+    ter_h, ter_l, hmap = [], [], {}
+    for lvl, ctry, name, ents in rm.F1_TERRITORIES:
+        if name in ("Germany",):
+            continue
+        lab = {"Italy": "Lombardy (Sondrio, Brescia)", "Bozen": "South Tyrol", "Trento": "Trentino",
+               "Tirol": "Tyrol", "Switzerland": "Graubünden"}.get(name, name)
+        lab = f"{lab}: " + " + ".join(rm.ENTITIES[e]["label"] for e in ents)
+        h = Patch(fc=rm.tint(rm.ENTITIES[ents[0]]["colour"]), ec="#BBBBBB", lw=0.5)
+        if len(ents) > 1:
+            hmap[h] = rm.HandlerStripes([rm.tint(rm.ENTITIES[e]["colour"]) for e in ents])
+        ter_h.append(h); ter_l.append(lab)
+    fig.legend(ter_h, ter_l, handler_map=hmap, loc="lower left", bbox_to_anchor=(0.03, 0.1464),
+               ncol=4, frameon=False, fontsize=8.6, handlelength=2.2, handleheight=1.1, columnspacing=1.4,
+               labelcolor=C["text"], alignment="left",
+               title="Background colour: territory and the hut-governing entities operating huts there (as on Figure 1)",
+               title_fontsize=9.5)
+
     # count table: products per territory and type
-    tax = fig.add_axes([0.73, 0.03, 0.25, 0.118]); tax.axis("off")
+    tax = fig.add_axes([0.73, 0.0278, 0.25, 0.1095]); tax.axis("off")
     cols = list(TYPES)
     def hit(r, k):   # the Presidia column counts every Presidium, also those that are Ark products
         return r.get("presidium") == "yes" if k == "PRESIDIUM" else r["type"] == k
