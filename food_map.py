@@ -74,6 +74,8 @@ WIDE_AREA = [
     ("Salame Cremona", "PGI", "PGI-IT-0265", "Lombardy, Emilia-Romagna, Piedmont, Veneto (to verify)"),
     ("Salamini italiani alla cacciatora", "PDO", "PDO-IT-1301", "Central-northern regions incl. Lombardy (to verify)"),
 ]
+WIDE_GROUP = {"Mortadella Bologna": "Cured meat", "Salame Cremona": "Cured meat",
+              "Salamini italiani alla cacciatora": "Cured meat"}   # the others are cheeses
 NEARBY_EXCLUDED = ("Considered and left out (production area outside the study area): Puzzone di Moena PDO, Susina di "
                    "Dro PDO, Garda PDO (olive oil), Laghi Lombardi PDO, Formai de Mut PDO, Strachitunt PDO, Nostrano "
                    "Valtrompia PDO;\nArk of Taste products east of the Adige/Isarco (e.g. Lagorai, Valsugana, Val "
@@ -92,33 +94,36 @@ def read_products(path):
 
 
 def write_annex(rows, csv_path, pdf_path):
-    cols = ["id", "name", "type", "category", "territory", "scope", "place", "register_no", "locality_source",
+    cols = ["id", "name", "type", "product_group", "category", "territory", "scope", "place", "register_no", "locality_source",
             "presidium", "qualita_parco", "note"]
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
         for n, t, reg, area in WIDE_AREA:
-            w.writerow(dict(id="", name=n, type=t, category="", territory="", scope="wide (not mapped)", place=area,
+            w.writerow(dict(id="", name=n, type=t, product_group="Meat and cured meat" if n in WIDE_GROUP else "Dairy",
+                            category=WIDE_GROUP.get(n, "Cheese"), territory="", scope="wide (not mapped)", place=area,
                             register_no=reg, locality_source="register", qualita_parco="", note=""))
     tl = {"PDO": "PDO", "PGI": "PGI", "ARK": "Ark", "PRESIDIUM": "Presidium"}
-    body = [[r["id"], r["name"][:46], tl[r["type"]], TERR_NAMES[r["territory"]],
-             (r["place"] + (" · Presidium" if r.get("presidium") == "yes" and r["type"] != "PRESIDIUM" else "")
-              + (" · Qualità Parco" if r.get("qualita_parco") == "yes" else ""))[:58],
+    def type_label(r):
+        lab = tl[r["type"]]
+        return lab + " + Presidium" if r.get("presidium") == "yes" and r["type"] != "PRESIDIUM" else lab
+    body = [[r["id"], r["name"][:42], type_label(r), r["product_group"], TERR_NAMES[r["territory"]],
+             (r["place"] + (" · Qualità Parco" if r.get("qualita_parco") == "yes" else ""))[:44],
              r["register_no"] or "–"] for r in rows]
-    body += [["–", n[:52], t, "wide area", a[:50], reg] for n, t, reg, a in WIDE_AREA]
-    head = ["Id", "Product", "Type", "Territory", "Area / locality", "Register no."]
+    body += [["–", n[:44], t, ("Meat and cured meat" if n in WIDE_GROUP else "Dairy"), "wide area", a[:46], reg] for n, t, reg, a in WIDE_AREA]
+    head = ["Id", "Product", "Type", "Product type", "Territory", "Area / locality", "Register no."]
     per = 46
     with PdfPages(pdf_path) as pdf:
         for i in range(0, len(body), per):
             fig = plt.figure(figsize=(8.27, 11.69))
             fig.text(0.05, 0.955, "Protected and endangered food products in the Rhaetian Alps: key to the food map",
                      size=11, weight="bold", va="top")
-            fig.text(0.05, 0.93, "D = PDO/PGI designation · A = Slow Food Ark of Taste · P = Slow Food Presidium. "
+            fig.text(0.05, 0.93, "D = PDO/PGI designation · A = Slow Food Ark of Taste ('Ark + Presidium' = also a Presidium) · P = Slow Food Presidium only. "
                      "\nRows marked 'wide area' are designations covering a study-area province but not mapped.",
                      size=8, va="top", color=C["muted"])
             ax = fig.add_axes([0.05, 0.04, 0.90, 0.87]); ax.axis("off")
             t = ax.table(cellText=body[i:i + per], colLabels=head, loc="upper center", cellLoc="left",
-                         colWidths=[0.05, 0.36, 0.08, 0.10, 0.31, 0.10])
-            t.auto_set_font_size(False); t.set_fontsize(6.9); t.scale(1, 1.17)
+                         colWidths=[0.04, 0.28, 0.105, 0.145, 0.085, 0.255, 0.09])
+            t.auto_set_font_size(False); t.set_fontsize(6.5); t.scale(1, 1.17)
             for (r, c), cl in t.get_celld().items():
                 cl.set_edgecolor("#D9D4CA"); cl.set_linewidth(0.4)
                 if r == 0:
