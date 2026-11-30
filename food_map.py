@@ -139,8 +139,8 @@ def main():
     rm.TINT = TINT
     rows = read_products(args.data)
 
-    fig = plt.figure(figsize=(11.5, 12.2), facecolor=C["paper"])
-    ax = fig.add_axes([0.025, 0.255, 0.95, 0.72])
+    fig = plt.figure(figsize=(11.5, 10.9), facecolor=C["paper"])
+    ax = fig.add_axes([0.025, 0.166, 0.95, 0.806])
     soiusa = rm.load_soiusa()
     rm.draw_base(ax, args.ne_dir, FRAME, territory_labels=False, section_labels=None, soiusa_groups=soiusa,
                  country_labels=COUNTRY_LABELS, li_label=LI_LABEL, relief=False)
@@ -193,7 +193,7 @@ def main():
         n = sum(r["type"] == k for r in rows)
         hs.append(Line2D([], [], ls="none", marker=t["m"], ms=8, mfc=t["col"], mec=C["text"], mew=0.7))
         ls.append(f"{t['label']}  ({n})")
-    fig.legend(hs, ls, loc="lower left", bbox_to_anchor=(0.03, 0.135), frameon=False, fontsize=9,
+    fig.legend(hs, ls, loc="lower left", bbox_to_anchor=(0.03, 0.018), frameon=False, fontsize=9,
                labelcolor=C["text"], title="Recognition (number of products)", title_fontsize=9.5, alignment="left")
     sym_h = [Line2D([], [], ls="none", marker="o", ms=8, mfc="#9A9A9A", mec=C["text"], mew=0.7),
              Line2D([], [], ls="none", marker="o", ms=8, mfc="white", mec="#555555", mew=1.8),
@@ -203,11 +203,11 @@ def main():
              "Covers a whole province, canton or Land (grouped in it)",
              "Also Qualità Parco (Adamello Brenta Nature Park)",
              "Rhaetian Alps (study area)"]
-    fig.legend(sym_h, sym_l, loc="lower left", bbox_to_anchor=(0.36, 0.135), frameon=False, fontsize=9,
+    fig.legend(sym_h, sym_l, loc="lower left", bbox_to_anchor=(0.36, 0.018), frameon=False, fontsize=9,
                labelcolor=C["text"], title="Symbols", title_fontsize=9.5, alignment="left")
 
     # count table: products per territory and type
-    tax = fig.add_axes([0.73, 0.135, 0.25, 0.105]); tax.axis("off")
+    tax = fig.add_axes([0.73, 0.03, 0.25, 0.118]); tax.axis("off")
     cols = list(TYPES)
     cell = [[str(sum(r["territory"] == t and r["type"] == k for r in rows)) or "–" for k in cols]
             for t in TERR_ORDER]
@@ -215,7 +215,7 @@ def main():
     cell.append([str(sum(r["type"] == k for r in rows)) for k in cols])
     tab = tax.table(cellText=cell, rowLabels=[TERR_NAMES[t] for t in TERR_ORDER] + ["Total"],
                     colLabels=["PDO", "PGI", "Ark", "Pres."], loc="upper right", cellLoc="center")
-    tab.auto_set_font_size(False); tab.set_fontsize(7.6); tab.scale(1, 0.92)
+    tab.auto_set_font_size(False); tab.set_fontsize(7.6); tab.scale(1, 0.86)
     for (rr, cc), cl in tab.get_celld().items():
         cl.set_edgecolor("#D9D4CA"); cl.set_linewidth(0.5)
         if rr == 0 and cc >= 0:
@@ -226,8 +226,7 @@ def main():
     wide = "; ".join(n for n, *_ in WIDE_AREA)
     note = (f"Not mapped (area covers a study-area province but is not specific to it): {wide}.\n"
             + NEARBY_EXCLUDED + "\n")
-    fig.text(0.5, 0.006, note + SOURCE, ha="center", va="bottom", size=6.6, color=C["muted"], linespacing=1.35,
-             wrap=True)
+    # sources and notes go in the thesis text (see SOURCE, WIDE_AREA, NEARBY_EXCLUDED), not on the figure
 
     for ext in ("png", "pdf", "svg"):
         fig.savefig(f"{args.out}.{ext}", dpi=300, facecolor=fig.get_facecolor())
