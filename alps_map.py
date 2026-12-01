@@ -3,10 +3,10 @@ Rhaetian Alps — SOIUSA classification and the hut-governing territories.
 
 Same design, frame and colours as Figure 1 (rhaetian_map.py), with Copernicus DEM relief:
 
-  * relief (hillshade) under the territory colours of the hut-governing entities;
-  * the SOIUSA polygons of the Rhaetian Alps (M. Accorsi, published by ARPA Piemonte):
-    study-area outline, the three sections, the 15 subsections (outlined, numbered) and,
-    faintly, the mountain groups inside them;
+  * the SOIUSA polygons of the Rhaetian Alps (M. Accorsi, published by ARPA Piemonte) as fills:
+    one hue per section, one shade of it per subsection (numbered), mountain groups faintly outlined;
+  * the territories of the hut-governing entities as coloured bands along the inside of their
+    borders (one band per entity where territories are shared), over Copernicus DEM relief;
   * a table: share of each subsection's area lying in each territory (computed by overlay).
 
 Usage
@@ -37,21 +37,19 @@ from rhaetian_map import C, ENTITIES, TERRITORIES, proj
 
 FRAME = (8.85, 12.10, 45.72, 47.55)
 
-# Colour scheme: the SOIUSA layer is the subject of this map, the territories are background.
-#   * all SOIUSA lines, numbers and labels in one dark ink (sections told apart by line weight
-#     and their labels, not by colour), so they read the same over every territory;
-#   * territory fills paler than on Figure 1, with lighter relief;
-#   * shared territories: the first entity's colour as fill with fine hatching in the others'
-#     colours, instead of the wide stripes of Figure 1;
-#   * table: one sequential ramp for the shares, territory swatch (as on the map) in the header.
+# Colour scheme: the SOIUSA layer is shown by fills, the hut-governing entities by edges.
+#   * each section has its own muted hue, and its subsections are shades of that hue;
+#   * each territory has a coloured band along the inside of its border, in the colour of the
+#     entity that runs huts there; shared territories get one band per entity, side by side
+#     (outermost = first entity);
+#   * lines, numbers and labels of the SOIUSA layer in one dark ink.
 INK = "#2B2D33"
 SECTION_COLOUR = {"II/A-15": INK, "II/A-16": INK, "II/C-28": INK}
-TERR_TINT = 0.30          # share of the entity colour in the territory fill (Figure 1: 0.50)
-RELIEF = (0.36, 0.22)     # shadow / highlight strength (Figure 1: 0.50 / 0.30)
-HATCHES = ["//", r"\\"]          # 2nd and 3rd entity of a shared territory (one direction each)
-HATCH_TINT = 0.70         # strength of the hatch colour
-HATCH_LW = 0.7
-TABLE_RAMP = "#4A6178"    # cell shading: white -> this colour with the share
+SECTION_HUE = {"II/A-15": "#5F7FB0", "II/A-16": "#A8739B", "II/C-28": "#8C9E5E"}
+SHADES = (0.20, 0.58)     # lightest / darkest share of the section hue in a subsection fill
+BAND_PT = 2.3             # width of one territory band (points)
+RELIEF = (0.40, 0.24)     # shadow / highlight strength (Figure 1: 0.50 / 0.30)
+TABLE_RAMP = "#59616B"    # cell shading: white -> this colour with the share
 SECTION_NAMES = {"II/A-15": ("Western Rhaetian Alps", 9.30, 46.98),
                  "II/A-16": ("Eastern Rhaetian Alps", 11.62, 47.22),
                  "II/C-28": ("Southern Rhaetian Alps", 11.30, 46.00)}
@@ -94,31 +92,47 @@ SOURCE = ("SOIUSA sections, subsections and groups of the Rhaetian Alps (Marazzi
           "(EPSG:3035). Map: author's elaboration.")
 
 
-def hatch_colour(entity):
-    return rm.tint(ENTITIES[entity]["colour"], HATCH_TINT)
-
-
-def hatch_patches(path, ents, z, **kw):
-    """Fine hatching in the colours of the 2nd/3rd entity of a shared territory."""
-    out = []
-    for e, h in zip(ents[1:], HATCHES):
-        out.append(PathPatch(path, fc="none", ec="none", lw=0, hatch=h, hatchcolor=hatch_colour(e),
-                             zorder=z, **kw))
+def subsection_shades():
+    """Shade of the section hue for each subsection; neighbours in numbering get distant shades."""
+    out = {}
+    for sec in SECTION_HUE:
+        codes = sorted([c for c in SUBSECTIONS if c.startswith(sec + ".")], key=lambda c: SUBSECTIONS[c][0])
+        n = len(codes)
+        levels = np.linspace(SHADES[0], SHADES[1], n)
+        order = list(range(0, n, 2)) + list(range(1, n, 2))      # 0,2,4,..,1,3,..
+        for c, k in zip(codes, order):
+            out[c] = rm.tint(SECTION_HUE[sec], levels[k])
     return out
 
 
-def use_hatching():
-    """Make rm.draw_base draw shared territories with hatching instead of stripes."""
-    by_tint = {}
-    for key, a in ENTITIES.items():
-        by_tint[tuple(np.round(rm.tint(a["colour"]), 4))] = key
-
-    def draw(ax, path, cols, clip_patch, width=None):
-        ents = [by_tint[tuple(np.round(c, 4))] for c in cols]
-        z = clip_patch.get_zorder() + 0.004
-        patches = [ax.add_patch(p) for p in hatch_patches(path, ents, z)]
-        return patches[-1]
-    rm.draw_stripes = draw
+def draw_territory_bands(ax, ne_dir):
+    """Coloured band(s) along the inside of each territory's border, one per entity."""
+    adm0 = rm.load(os.path.join(ne_dir, "ne_10m_admin_0_countries.geojson"))
+    adm1 = rm.load(os.path.join(ne_dir, "ne_10m_admin_1_states_provinces.geojson"))
+    idx = {("admin1", f["properties"]["admin"], f["properties"]["name"]): f["geometry"] for f in adm1}
+    idx.update({("admin0", f["properties"]["ADMIN"], f["properties"]["ADMIN"]): f["geometry"] for f in adm0})
+    country_ents = {ctry: ents for lvl, ctry, name, ents in TERRITORY_LIST if lvl == "admin0"}
+    # units with their own arrangement: the country's entity band on the outer side of their border
+    # (clipped to the country; the inner half is covered by the unit's own bands)
+    for lvl, ctry, name, ents in TERRITORY_LIST:
+        if lvl == "admin1" and ctry in country_ents:
+            clip = PathPatch(rm.geom_to_path(idx[("admin0", ctry, ctry)]), transform=ax.transData)
+            band = PathPatch(rm.geom_to_path(idx[(lvl, ctry, name)]), fc="none",
+                             ec=ENTITIES[country_ents[ctry][0]]["colour"], lw=2 * BAND_PT,
+                             joinstyle="round", zorder=2.49)
+            band.set_clip_path(clip)
+            ax.add_patch(band)
+            band.set_clip_box(ax.bbox)
+    for i, (lvl, ctry, name, ents) in enumerate(TERRITORY_LIST):
+        path = rm.geom_to_path(idx[(lvl, ctry, name)])
+        clip = PathPatch(path, transform=ax.transData)
+        n = len(ents)
+        for k, e in enumerate(ents):                 # first entity narrowest and on top = outermost
+            band = PathPatch(path, fc="none", ec=ENTITIES[e]["colour"], lw=2 * BAND_PT * (k + 1),
+                             joinstyle="round", zorder=2.5 + i * 0.01 - k * 0.001)
+            band.set_clip_path(clip)
+            ax.add_patch(band)
+            band.set_clip_box(ax.bbox)
 
 
 def sub_code(codice):
@@ -148,10 +162,10 @@ def main():
 
     rm.use_laea()
     rm.set_fonts()
-    plt.rcParams["hatch.linewidth"] = HATCH_LW
-    rm.TINT = TERR_TINT
     rm.RELIEF_DARK, rm.RELIEF_LIGHT = RELIEF
-    use_hatching()
+    global TERRITORY_LIST
+    TERRITORY_LIST = list(rm.F1_TERRITORIES)
+    rm.F1_TERRITORIES = []          # no territory fills: territories are drawn as edge bands
     groups = rm.load(args.soiusa)
     rings = [r for f in groups for poly in rm.rings_of(f["geometry"]) for r in poly[:1]]
 
@@ -161,10 +175,15 @@ def main():
     rm.draw_base(ax, args.ne_dir, FRAME, territory_labels=True, section_labels=None, relief=True,
                  country_labels=COUNTRY_LABELS, li_label=LI_LABEL, study_polys=rings, section_lines=False)
 
+    draw_territory_bands(ax, args.ne_dir)
+    shade = subsection_shades()
+
     # groups (faint), subsections (outlined), sections (bold)
     by_sub, by_sec = {}, {}
     for f in groups:
         code = sub_code(f["properties"]["CODICE"])
+        ax.add_patch(PathPatch(rm.geom_to_path(f["geometry"]), fc=shade[code], ec=shade[code], lw=0.3,
+                               zorder=2.2))
         by_sub.setdefault(code, []).append(f["geometry"])
         by_sec.setdefault(code.split(".")[0], []).append(f["geometry"])
         col = SECTION_COLOUR[code.split(".")[0]]
@@ -240,17 +259,14 @@ def main():
     for (r, c), cl in tab.get_celld().items():
         cl.set_edgecolor("#D9D4CA"); cl.set_linewidth(0.5)
         if r == 0 and c >= 0:
-            if c < len(COLUMNS):
-                ents = COLUMNS[c][1]
-                cl.set_facecolor(rm.tint(ENTITIES[ents[0]]["colour"]))
-                if len(ents) > 1:
-                    cl.set_hatch(HATCHES[0]); cl.set_hatchcolor(hatch_colour(ents[1]))
+            cl.set_facecolor("white")
             cl.get_text().set_rotation(90); cl.get_text().set_va("bottom"); cl.set_height(cl.get_height() * 3.6)
             cl.get_text().set_fontsize(8.6)
         elif r > 0:
             cl.get_text().set_color(C["text"])
             if c == -1:
                 cl._loc = "left"
+                cl.set_facecolor(shade[order[r - 1]])
             elif c < len(COLUMNS):
                 v = shares[order[r - 1]][COLUMNS[c][0]]
                 if v >= 0.5:
@@ -258,31 +274,48 @@ def main():
                     cl.set_facecolor(rm.tint(TABLE_RAMP, share))
                     if share > 0.55:
                         cl.get_text().set_color("white"); cl.get_text().set_weight("bold")
+    # header: a coloured bar per entity under each territory name (as the bands on the map)
+    fig.canvas.draw()
+    for c, (key, ents) in enumerate(COLUMNS):
+        cl = tab[0, c]
+        x, y, w = cl.get_x(), cl.get_y(), cl.get_width()
+        h = 0.012
+        for k, e in enumerate(ents):
+            tax.add_patch(plt.Rectangle((x + w * k / len(ents), y), w / len(ents), h, transform=tax.transAxes,
+                                        fc=ENTITIES[e]["colour"], ec="none", zorder=5, clip_on=False))
     fig.text(lx, 0.975, "Share of each subsection's area by territory (%)", fontsize=11, ha="left", va="top",
              color=C["text"], weight="bold")
 
-    # legend: symbols and territory colours
-    key_h = [Patch(fc=rm.tint(a["colour"]), ec=a["ink"], lw=1.0) for a in ENTITIES.values()]
-    key_l = [f"{a['label']}  {a['name']}" for a in ENTITIES.values()]
-    def shared_handle(ents):
-        base = Patch(fc=rm.tint(ENTITIES[ents[0]]["colour"]), ec="#BBBBBB", lw=0.5)
-        return (base, *[Patch(fc="none", ec="none", lw=0, hatch=h, hatchcolor=hatch_colour(e))
-                        for e, h in zip(ents[1:], HATCHES)])
-    shared = [shared_handle(["DAV", "OEAV"]), shared_handle(["CAI", "AVS", "APS"])]
-    hmap = {tuple: HandlerTuple(ndivide=None, pad=0)}
+    # legend: SOIUSA shades, symbols, entity bands
+    def shades_of(sec):
+        return tuple(Patch(fc=rm.tint(SECTION_HUE[sec], v), ec="none")
+                     for v in np.linspace(SHADES[0], SHADES[1], 4))
+    sec_h = [shades_of(sec) for sec in SECTION_HUE]
+    sec_l = [f"{SECTION_NAMES[sec][0]} ({sec}): one shade per subsection" for sec in SECTION_HUE]
     sym_h = [Line2D([], [], color=C["study"], lw=1.8),
              Line2D([], [], color=INK, lw=2.8, alpha=0.9),
              Line2D([], [], color=INK, lw=1.0),
              Line2D([], [], color=INK, lw=0.4, alpha=0.6, ls=(0, (2, 1.5))),
-             Line2D([], [], ls="none", marker="o", ms=13, mfc="white", mec=INK, mew=1.6),
-             *shared]
-    sym_l = ["Rhaetian Alps (study area)", "Section", "Subsection",
-             "Mountain group", "Subsection number (as in the table)",
-             "Vorarlberg and Tyrol: DAV + ÖAV", "South Tyrol: CAI + AVS + APS"]
-    fig.legend(sym_h + key_h, sym_l + key_l, loc="lower left", bbox_to_anchor=(lx, 0.085), ncol=1,
-               frameon=False, fontsize=9.5, handlelength=2.4, handleheight=1.2, labelspacing=0.5,
-               labelcolor=C["text"], handler_map=hmap, title="Map symbols and territory colours",
+             Line2D([], [], ls="none", marker="o", ms=13, mfc="white", mec=INK, mew=1.6)]
+    sym_l = ["Rhaetian Alps (study area)", "Section", "Subsection", "Mountain group",
+             "Subsection number (as in the table)"]
+
+    def band(ents):
+        return tuple(Line2D([], [], color=ENTITIES[e]["colour"], lw=4.5, solid_capstyle="butt") for e in ents)
+    key_h = [band([k]) for k in ENTITIES] + [band(["DAV", "OEAV"]), band(["CAI", "AVS", "APS"])]
+    key_l = [f"{a['label']}  {a['name']}" for a in ENTITIES.values()] + [
+        "Vorarlberg and Tyrol: DAV + ÖAV", "South Tyrol: CAI + AVS + APS"]
+    hmap = {tuple: HandlerTuple(ndivide=None, pad=0)}
+    leg1 = fig.legend(sec_h + sym_h, sec_l + sym_l, loc="upper left", bbox_to_anchor=(lx, 0.405), ncol=1,
+                      frameon=False, fontsize=9.0, handlelength=3.0, handleheight=1.1, labelspacing=0.35,
+                      labelcolor=C["text"], handler_map=hmap, title="SOIUSA classification",
+                      title_fontsize=11, alignment="left")
+    fig.legend(key_h, key_l, loc="lower left", bbox_to_anchor=(lx, 0.06), ncol=1,
+               frameon=False, fontsize=9.0, handlelength=3.0, handleheight=1.0, labelspacing=0.35,
+               labelcolor=C["text"], handler_map=hmap,
+               title="Hut-governing entities (coloured band inside the territory border)",
                title_fontsize=11, alignment="left")
+    fig.add_artist(leg1)
 
     fig.text(0.012, 0.012, SOURCE + "\n" + rm.DEM_CREDIT.strip(), ha="left", va="bottom", size=9,
              color=C["muted"], linespacing=1.4)

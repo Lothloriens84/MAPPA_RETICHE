@@ -25,7 +25,7 @@ locator in the top-left corner shows where the study area lies in Europe.
 | Path | What it is |
 |---|---|
 | `rhaetian_map.py` | Figure 1. All settings (outline, territories, labels, colours) are in its CONFIG section. |
-| `alps_map.py` | SOIUSA map (A3 landscape, with relief): the SOIUSA sections, 15 subsections and mountain groups of the Rhaetian Alps over the entity territories, with a table of each subsection's area by territory (computed by overlay). Needs `data/soiusa_retiche.geojson` (see below). |
+| `alps_map.py` | SOIUSA map (A3 landscape, with relief): the SOIUSA sections and 15 subsections of the Rhaetian Alps as shaded fills (one hue per section), the entity territories as coloured bands inside their borders, with a table of each subsection's area by territory (computed by overlay). Needs `data/soiusa_retiche.geojson` (see below). |
 | `huts_map.py` | Hut map: one marker per hut from `data/huts.csv` on the Figure 1 base, with a count table. See `README_huts.md`. |
 | `data/huts.csv` | Hut table (no personal contacts), built by `tools/huts_from_workbook.py`. |
 | `heritage_map.py` | Companion map: protected areas, territorial quality labels, valley initiatives and UNESCO intangible heritage on the Figure 1 base. Imports the base settings from `rhaetian_map.py`. |
