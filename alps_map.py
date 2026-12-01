@@ -45,7 +45,7 @@ FRAME = (8.85, 12.10, 45.72, 47.55)
 #   * lines, numbers and labels of the SOIUSA layer in one dark ink.
 INK = "#2B2D33"
 SECTION_COLOUR = {"II/A-15": INK, "II/A-16": INK, "II/C-28": INK}
-SECTION_HUE = {"II/A-15": "#5F7FB0", "II/A-16": "#A8739B", "II/C-28": "#8C9E5E"}
+SECTION_HUE = {"II/A-15": "#5F7FB0", "II/A-16": "#A8739B", "II/C-28": "#B39566"}
 SHADES = (0.20, 0.58)     # lightest / darkest share of the section hue in a subsection fill
 BAND_PT = 2.3             # width of one territory band (points)
 RELIEF = (0.40, 0.24)     # shadow / highlight strength (Figure 1: 0.50 / 0.30)
