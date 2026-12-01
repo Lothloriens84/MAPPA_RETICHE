@@ -319,7 +319,7 @@ def main():
                title_fontsize=11, alignment="left")
     fig.add_artist(leg1)
 
-    # source and credits are not printed on the figure: they go in the caption (see SOURCE, rm.DEM_CREDIT)
+    rm.write_credits(args.out, SOURCE + (("\n" + rm.DEM_CREDIT.strip()) if rm.RELIEF_USED else ""))
     for ext in ("png", "pdf", "svg"):
         fig.savefig(f"{args.out}.{ext}", dpi=300, facecolor=fig.get_facecolor())
     print("saved", args.out + ".{png,pdf,svg}")

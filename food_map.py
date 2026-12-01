@@ -261,7 +261,7 @@ def main():
     wide = "; ".join(n for n, *_ in WIDE_AREA)
     note = (f"Not mapped (area covers a study-area province but is not specific to it): {wide}.\n"
             + NEARBY_EXCLUDED + "\n")
-    # sources and notes go in the thesis text (see SOURCE, WIDE_AREA, NEARBY_EXCLUDED), not on the figure
+    rm.write_credits(args.out, note + SOURCE)
 
     for ext in ("png", "pdf", "svg"):
         fig.savefig(f"{args.out}.{ext}", dpi=300, facecolor=fig.get_facecolor())

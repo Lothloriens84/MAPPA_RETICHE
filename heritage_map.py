@@ -435,7 +435,7 @@ def main():
         if rest:
             parts.append(f"{', '.join(rest)} (schematic)")
         src = SOURCE_EXACT.format(src=";\n".join(parts))
-    fig.text(0.5, 0.010, src, ha="center", va="bottom", size=6.2, color=C["muted"], linespacing=1.4)
+    rm.write_credits(args.out, src)
 
     for ext in ("png", "pdf", "svg"):
         fig.savefig(f"{args.out}.{ext}", dpi=300, facecolor=fig.get_facecolor())

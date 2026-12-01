@@ -280,6 +280,12 @@ SOURCE = ("Study area: SOIUSA Western (II/A-15), Eastern (II/A-16) and Southern 
           "outline and section limits from the SOIUSA polygons digitised by M. Accorsi, published by ARPA Piemonte.\n"
           "Base map: Natural Earth 1:10m Cultural and Physical Vectors (public domain). Projection: ETRS89-LAEA Europe (EPSG:3035). "
           "Map: author's elaboration.")
+def write_credits(out, text):
+    """Sources/credits are not printed on the figures: they go in the caption, from <out>_credits.txt."""
+    with open(f"{out}_credits.txt", "w", encoding="utf-8") as fh:
+        fh.write(text.strip() + "\n")
+
+
 LOGO_CREDIT = " Logos © the respective organisations, reproduced for identification only."
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -937,8 +943,7 @@ def main():
                frameon=False, fontsize=10, handlelength=2.0, handleheight=1.3, labelspacing=0.7,
                labelcolor=C["text"], title="Entities (territory colour)", title_fontsize=11, alignment="left")
 
-    fig.text(0.012, 0.012, SOURCE + (LOGO_CREDIT if any_logo else "") + (("\n" + DEM_CREDIT.strip()) if RELIEF_USED else ""),
-             ha="left", va="bottom", size=9, color=C["muted"], linespacing=1.4)
+    write_credits(args.out, SOURCE + (LOGO_CREDIT if any_logo else "") + (("\n" + DEM_CREDIT.strip()) if RELIEF_USED else ""))
 
     for ext in ("png", "pdf", "svg"):
         fig.savefig(f"{args.out}.{ext}", dpi=300, facecolor=fig.get_facecolor())

@@ -1,0 +1,2 @@
+Study area: SOIUSA Western (II/A-15), Eastern (II/A-16) and Southern (II/C-28) Rhaetian Alps (Marazzi 2005); outline and section limits from the SOIUSA polygons digitised by M. Accorsi, published by ARPA Piemonte.
+Base map: Natural Earth 1:10m Cultural and Physical Vectors (public domain). Projection: ETRS89-LAEA Europe (EPSG:3035). Map: author's elaboration. Logos © the respective organisations, reproduced for identification only.

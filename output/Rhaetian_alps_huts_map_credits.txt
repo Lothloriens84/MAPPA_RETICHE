@@ -1,0 +1,4 @@
+Not shown (no position yet): AVS-003 Rifugio Lago Rotondo, CAI-014 Rifugio Del Grande-Camerini, CAI-015 Rifugio Maria e Franco, SAC-009 Chamanna dal Fuorn, APB-007 Rifugio Forcella Vallaga, APB-014 Rifugio Borletti.
+Huts: author's database of association huts (November 2026); filled markers = position from the database, hollow = estimated position, to verify.
+Study area and section limits: SOIUSA (Marazzi 2005), polygons by M. Accorsi / ARPA Piemonte. Base map: Natural Earth 1:10m Cultural and Physical Vectors (public domain). Projection: ETRS89-LAEA Europe (EPSG:3035). Map: author's elaboration.
+Relief: Copernicus DEM GLO-90 (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA).

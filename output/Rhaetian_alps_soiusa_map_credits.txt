@@ -1,0 +1,3 @@
+SOIUSA sections, subsections and groups of the Rhaetian Alps (Marazzi 2005), polygons digitised by M. Accorsi, published by ARPA Piemonte (webgis.arpa.piemonte.it). Shares: area of each subsection by territory, computed on a 1 km grid.
+Base map: Natural Earth 1:10m Cultural and Physical Vectors (public domain). Projection: ETRS89-LAEA Europe (EPSG:3035). Map: author's elaboration.
+Relief: Copernicus DEM GLO-90 (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA).
