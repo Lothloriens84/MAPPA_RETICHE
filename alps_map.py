@@ -176,6 +176,8 @@ def main():
                  country_labels=COUNTRY_LABELS, li_label=LI_LABEL, study_polys=rings, section_lines=False)
 
     draw_territory_bands(ax, args.ne_dir)
+    ax.text(*proj(9.215, 46.06), "Lake Como", rotation=62, ha="center", va="center", size=9, style="italic",
+            color="#2C6E96", zorder=6.2, path_effects=[pe.withStroke(linewidth=2.2, foreground="white")])
     shade = subsection_shades()
 
     # groups (faint), subsections (outlined), sections (bold)
