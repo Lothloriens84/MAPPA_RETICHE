@@ -294,7 +294,7 @@ def main():
             p = geom_to_path(f["geometry"])
             if p:
                 ax.add_patch(PathPatch(p, fc=C["lake"], ec="none", zorder=4.4))
-    for ring in rm.HAND_LAKES.values():          # lakes missing from Natural Earth 1:10m (Como, Iseo, Idro)
+    for ring in rm.HAND_LAKES.values():          # lakes missing from Natural Earth (Idro)
         ax.add_patch(PathPatch(ring_path([ring]), fc=C["lake"], ec="none", zorder=4.4))
 
     # 4 — protected areas
