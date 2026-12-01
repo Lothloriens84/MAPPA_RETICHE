@@ -33,6 +33,7 @@ import json
 import os
 
 import matplotlib.pyplot as plt
+from matplotlib.path import Path
 from matplotlib.legend_handler import HandlerBase
 from matplotlib.lines import Line2D
 from matplotlib.offsetbox import AnnotationBbox, TextArea, VPacker
@@ -221,8 +222,17 @@ def main():
             if p:
                 ax.add_patch(PathPatch(p, fc=C["other"], ec=C["border_admin"], lw=0.5, zorder=1))
 
-    study = PathPatch(ring_path([STUDY_AREA]), fc="none", ec=C["study"], lw=1.5, zorder=5)
-    ax.add_patch(study)
+    # study area: SOIUSA polygons (data/soiusa_retiche.geojson) if downloaded, else the hand-traced outline
+    soiusa = rm.load_soiusa()
+    if soiusa:
+        study = PathPatch(Path.make_compound_path(*[geom_to_path(f["geometry"]) for f in soiusa]),
+                          fc="none", ec="none", zorder=5)
+        ax.add_patch(study)
+        ax.add_patch(PathPatch(rm.dissolved_edges([f["geometry"] for f in soiusa]), fc="none", ec=C["study"],
+                               lw=1.5, zorder=5))
+    else:
+        study = PathPatch(ring_path([STUDY_AREA]), fc="none", ec=C["study"], lw=1.5, zorder=5)
+        ax.add_patch(study)
 
     # 2 — entity territories, tinted by quality label
     idx = {}
@@ -265,6 +275,8 @@ def main():
             p = geom_to_path(f["geometry"])
             if p:
                 ax.add_patch(PathPatch(p, fc=C["lake"], ec="none", zorder=4.4))
+    for ring in rm.HAND_LAKES.values():          # lakes missing from Natural Earth 1:10m (Como, Iseo, Idro)
+        ax.add_patch(PathPatch(ring_path([ring]), fc=C["lake"], ec="none", zorder=4.4))
 
     # 4 — protected areas
     for key, pk in PARKS.items():
@@ -373,7 +385,7 @@ def main():
         Line2D([], [], color=C["border_country"], lw=1.1, ls=(0, (5, 1.6))),
     ]
     labels = [
-        "Rhaetian Alps (study area, approx.)",
+        "Rhaetian Alps (study area)" if soiusa else "Rhaetian Alps (study area, approx.)",
         "Territory with a quality label (tint = label)",
         "Other entity territory",
         "National border",
