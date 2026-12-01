@@ -319,8 +319,7 @@ def main():
                title_fontsize=11, alignment="left")
     fig.add_artist(leg1)
 
-    fig.text(0.012, 0.012, SOURCE + "\n" + rm.DEM_CREDIT.strip(), ha="left", va="bottom", size=9,
-             color=C["muted"], linespacing=1.4)
+    # source and credits are not printed on the figure: they go in the caption (see SOURCE, rm.DEM_CREDIT)
     for ext in ("png", "pdf", "svg"):
         fig.savefig(f"{args.out}.{ext}", dpi=300, facecolor=fig.get_facecolor())
     print("saved", args.out + ".{png,pdf,svg}")
