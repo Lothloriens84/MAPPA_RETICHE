@@ -22,6 +22,7 @@ import re
 
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, PathPatch
 from matplotlib.path import Path
@@ -36,7 +37,21 @@ from rhaetian_map import C, ENTITIES, TERRITORIES, proj
 
 FRAME = (8.85, 12.10, 45.72, 47.55)
 
-SECTION_COLOUR = {"II/A-15": "#2F3F86", "II/A-16": "#86325A", "II/C-28": "#246332"}
+# Colour scheme: the SOIUSA layer is the subject of this map, the territories are background.
+#   * all SOIUSA lines, numbers and labels in one dark ink (sections told apart by line weight
+#     and their labels, not by colour), so they read the same over every territory;
+#   * territory fills paler than on Figure 1, with lighter relief;
+#   * shared territories: the first entity's colour as fill with fine hatching in the others'
+#     colours, instead of the wide stripes of Figure 1;
+#   * table: one sequential ramp for the shares, territory swatch (as on the map) in the header.
+INK = "#2B2D33"
+SECTION_COLOUR = {"II/A-15": INK, "II/A-16": INK, "II/C-28": INK}
+TERR_TINT = 0.30          # share of the entity colour in the territory fill (Figure 1: 0.50)
+RELIEF = (0.36, 0.22)     # shadow / highlight strength (Figure 1: 0.50 / 0.30)
+HATCHES = ["//", r"\\"]          # 2nd and 3rd entity of a shared territory (one direction each)
+HATCH_TINT = 0.70         # strength of the hatch colour
+HATCH_LW = 0.7
+TABLE_RAMP = "#4A6178"    # cell shading: white -> this colour with the share
 SECTION_NAMES = {"II/A-15": ("Western Rhaetian Alps", 9.30, 46.98),
                  "II/A-16": ("Eastern Rhaetian Alps", 11.62, 47.22),
                  "II/C-28": ("Southern Rhaetian Alps", 11.30, 46.00)}
@@ -79,6 +94,33 @@ SOURCE = ("SOIUSA sections, subsections and groups of the Rhaetian Alps (Marazzi
           "(EPSG:3035). Map: author's elaboration.")
 
 
+def hatch_colour(entity):
+    return rm.tint(ENTITIES[entity]["colour"], HATCH_TINT)
+
+
+def hatch_patches(path, ents, z, **kw):
+    """Fine hatching in the colours of the 2nd/3rd entity of a shared territory."""
+    out = []
+    for e, h in zip(ents[1:], HATCHES):
+        out.append(PathPatch(path, fc="none", ec="none", lw=0, hatch=h, hatchcolor=hatch_colour(e),
+                             zorder=z, **kw))
+    return out
+
+
+def use_hatching():
+    """Make rm.draw_base draw shared territories with hatching instead of stripes."""
+    by_tint = {}
+    for key, a in ENTITIES.items():
+        by_tint[tuple(np.round(rm.tint(a["colour"]), 4))] = key
+
+    def draw(ax, path, cols, clip_patch, width=None):
+        ents = [by_tint[tuple(np.round(c, 4))] for c in cols]
+        z = clip_patch.get_zorder() + 0.004
+        patches = [ax.add_patch(p) for p in hatch_patches(path, ents, z)]
+        return patches[-1]
+    rm.draw_stripes = draw
+
+
 def sub_code(codice):
     m = re.match(r"(II/[A-C]-\d+\.[IVX]+)", codice.strip())
     return m.group(1) if m else None
@@ -106,6 +148,10 @@ def main():
 
     rm.use_laea()
     rm.set_fonts()
+    plt.rcParams["hatch.linewidth"] = HATCH_LW
+    rm.TINT = TERR_TINT
+    rm.RELIEF_DARK, rm.RELIEF_LIGHT = RELIEF
+    use_hatching()
     groups = rm.load(args.soiusa)
     rings = [r for f in groups for poly in rm.rings_of(f["geometry"]) for r in poly[:1]]
 
@@ -122,14 +168,14 @@ def main():
         by_sub.setdefault(code, []).append(f["geometry"])
         by_sec.setdefault(code.split(".")[0], []).append(f["geometry"])
         col = SECTION_COLOUR[code.split(".")[0]]
-        ax.add_patch(PathPatch(rm.geom_to_path(f["geometry"]), fc="none", ec=col, lw=0.4, alpha=0.55,
+        ax.add_patch(PathPatch(rm.geom_to_path(f["geometry"]), fc="none", ec=col, lw=0.4, alpha=0.45,
                                ls=(0, (2, 1.5)), zorder=4.95))
     for code, geoms in by_sub.items():
         ax.add_patch(PathPatch(rm.dissolved_edges(geoms), fc="none", ec=SECTION_COLOUR[code.split(".")[0]],
-                               lw=1.3, zorder=5.0))
+                               lw=1.0, zorder=5.0))
     for code, geoms in by_sec.items():
-        ax.add_patch(PathPatch(rm.dissolved_edges(geoms), fc="none", ec=SECTION_COLOUR[code], lw=2.6,
-                               alpha=0.85, zorder=5.05))
+        ax.add_patch(PathPatch(rm.dissolved_edges(geoms), fc="none", ec=SECTION_COLOUR[code], lw=2.8,
+                               alpha=0.9, zorder=5.05))
 
     for code, (name, lon, lat) in SECTION_NAMES.items():
         ax.text(*proj(lon, lat), f"{name.upper()}\n{code}", ha="center", va="center", size=10.5,
@@ -142,7 +188,7 @@ def main():
             continue
         col = SECTION_COLOUR[code.split(".")[0]]
         x, y = proj(*LABEL_AT[code]) if code in LABEL_AT else label_point(sub_paths[code])
-        ax.plot(x, y, "o", ms=17, mfc="white", mec=col, mew=2.0, zorder=9)
+        ax.plot(x, y, "o", ms=17, mfc="white", mec=col, mew=1.6, zorder=9)
         ax.text(x, y, str(n), ha="center", va="center", size=10, weight="bold", color=col, zorder=9.1)
         ha = "center" if off[0] == 0 else ("right" if off[0] < 0 else "left")
         va = "center" if off[1] == 0 else ("top" if off[1] < 0 else "bottom")
@@ -195,34 +241,42 @@ def main():
         cl.set_edgecolor("#D9D4CA"); cl.set_linewidth(0.5)
         if r == 0 and c >= 0:
             if c < len(COLUMNS):
-                cl.set_facecolor(rm.tint(ENTITIES[COLUMNS[c][1][0]]["colour"], 0.5))
+                ents = COLUMNS[c][1]
+                cl.set_facecolor(rm.tint(ENTITIES[ents[0]]["colour"]))
+                if len(ents) > 1:
+                    cl.set_hatch(HATCHES[0]); cl.set_hatchcolor(hatch_colour(ents[1]))
             cl.get_text().set_rotation(90); cl.get_text().set_va("bottom"); cl.set_height(cl.get_height() * 3.6)
             cl.get_text().set_fontsize(8.6)
         elif r > 0:
-            col = SECTION_COLOUR[order[r - 1].split(".")[0]]
-            cl.get_text().set_color(col)
+            cl.get_text().set_color(C["text"])
             if c == -1:
                 cl._loc = "left"
             elif c < len(COLUMNS):
                 v = shares[order[r - 1]][COLUMNS[c][0]]
                 if v >= 0.5:
-                    cl.set_facecolor(rm.tint(ENTITIES[COLUMNS[c][1][0]]["colour"], 0.15 + 0.5 * v / 100))
+                    share = 0.10 + 0.75 * v / 100
+                    cl.set_facecolor(rm.tint(TABLE_RAMP, share))
+                    if share > 0.55:
+                        cl.get_text().set_color("white"); cl.get_text().set_weight("bold")
     fig.text(lx, 0.975, "Share of each subsection's area by territory (%)", fontsize=11, ha="left", va="top",
              color=C["text"], weight="bold")
 
     # legend: symbols and territory colours
     key_h = [Patch(fc=rm.tint(a["colour"]), ec=a["ink"], lw=1.0) for a in ENTITIES.values()]
     key_l = [f"{a['label']}  {a['name']}" for a in ENTITIES.values()]
-    shared = [Patch(label="_a"), Patch(label="_b")]
-    hmap = {shared[0]: rm.HandlerStripes([rm.tint(ENTITIES[e]["colour"]) for e in ["DAV", "OEAV"]]),
-            shared[1]: rm.HandlerStripes([rm.tint(ENTITIES[e]["colour"]) for e in ["CAI", "AVS", "APS"]])}
+    def shared_handle(ents):
+        base = Patch(fc=rm.tint(ENTITIES[ents[0]]["colour"]), ec="#BBBBBB", lw=0.5)
+        return (base, *[Patch(fc="none", ec="none", lw=0, hatch=h, hatchcolor=hatch_colour(e))
+                        for e, h in zip(ents[1:], HATCHES)])
+    shared = [shared_handle(["DAV", "OEAV"]), shared_handle(["CAI", "AVS", "APS"])]
+    hmap = {tuple: HandlerTuple(ndivide=None, pad=0)}
     sym_h = [Line2D([], [], color=C["study"], lw=1.8),
-             Line2D([], [], color="#555555", lw=2.6, alpha=0.85),
-             Line2D([], [], color="#555555", lw=1.3),
-             Line2D([], [], color="#555555", lw=0.5, ls=(0, (2, 1.5))),
-             Line2D([], [], ls="none", marker="o", ms=13, mfc="white", mec="#555555", mew=2.0),
+             Line2D([], [], color=INK, lw=2.8, alpha=0.9),
+             Line2D([], [], color=INK, lw=1.0),
+             Line2D([], [], color=INK, lw=0.4, alpha=0.6, ls=(0, (2, 1.5))),
+             Line2D([], [], ls="none", marker="o", ms=13, mfc="white", mec=INK, mew=1.6),
              *shared]
-    sym_l = ["Rhaetian Alps (study area)", "Section (colour: Western / Eastern / Southern)", "Subsection",
+    sym_l = ["Rhaetian Alps (study area)", "Section", "Subsection",
              "Mountain group", "Subsection number (as in the table)",
              "Vorarlberg and Tyrol: DAV + ÖAV", "South Tyrol: CAI + AVS + APS"]
     fig.legend(sym_h + key_h, sym_l + key_l, loc="lower left", bbox_to_anchor=(lx, 0.085), ncol=1,
